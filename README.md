@@ -1,43 +1,33 @@
-# Astro Starter Kit: Minimal
+# Mick's Library
+
+A one-page list of every book Dad owns, so nobody buys him a duplicate. Sort by title or author, search, and add, edit or remove books.
+
+- **Site:** Astro, built to static files (`src/pages/index.astro`, `src/styles/`).
+- **API:** Vercel serverless functions in `api/books`.
+- **Database:** Neon Postgres. Neon's free plan does not pause or delete projects for inactivity. The database sleeps after a few minutes of no use and wakes on the next visit.
+- **Seed:** `db/seed.sql` holds the 110 books from the original spreadsheet.
+- **Editing:** anyone with the link can read the list. Writes need the shared `EDIT_CODE` secret, entered once per browser.
+
+## Deploy (free, one time)
+
+1. In Vercel, choose Add New Project and import this repo. The Astro preset is detected, so keep the defaults and deploy.
+2. In the project, open Storage, add a Neon Postgres database, and connect it to the project. This adds `DATABASE_URL` to the project's environment variables.
+3. In Settings, Environment Variables, add `EDIT_CODE` with the family code. Redeploy so it applies.
+4. Create the table and load the books once, from your computer. Copy `DATABASE_URL` from the Vercel environment variables, then run:
+
+   ```sh
+   npm install
+   DATABASE_URL="postgres://..." npm run db:setup
+   ```
+
+   Or paste `db/schema.sql`, then `db/seed.sql`, into the Neon SQL editor. Running it twice never duplicates the books.
+
+## Run and test locally
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm test                      # API tests against an in-memory Postgres
+npm run build && node test/server.js   # the real site and API at http://localhost:8788, edit code "letmein"
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+`npm run dev` serves the page design only. For the API against a real Neon database, use `vercel dev`.

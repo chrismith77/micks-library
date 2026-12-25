@@ -1,16 +1,296 @@
 ---
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/public-sans/400.css';
+import '@fontsource/public-sans/600.css';
+import '../styles/library.css';
 ---
 
+<!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content="Every book Dad already owns, so the next gift is new." />
+    <meta name="robots" content="noindex" />
+    <title>Mick’s Library</title>
+  </head>
+  <body>
+    <main class="container">
+      <section class="hero">
+        <div>
+          <h1>Mick’s Library</h1>
+          <p class="lede">Every book already on the shelf, so the next gift is new.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button" id="add-open">Add a book</button>
+            <a class="btn btn-quiet" href="#shelves">Browse the shelves</a>
+          </div>
+        </div>
+        <svg class="orbit" viewBox="0 0 400 400" role="img" aria-label="An atom, drawn as orbiting rings">
+          <circle class="ring ring-b" cx="200" cy="200" r="188"></circle>
+          <g class="orbit-spin orbit-spin-rev">
+            <circle class="body body-b" cx="200" cy="12" r="6"></circle>
+            <circle class="ring ring-b" cx="200" cy="200" r="140"></circle>
+            <circle class="body body-c" cx="339" cy="219" r="5"></circle>
+          </g>
+          <g class="orbit-spin">
+            <ellipse class="ring" cx="200" cy="200" rx="150" ry="52"></ellipse>
+            <ellipse class="ring" cx="200" cy="200" rx="150" ry="52" transform="rotate(60 200 200)"></ellipse>
+            <ellipse class="ring" cx="200" cy="200" rx="150" ry="52" transform="rotate(120 200 200)"></ellipse>
+            <circle class="body" cx="350" cy="200" r="7"></circle>
+            <circle class="body" cx="125" cy="70" r="7"></circle>
+            <circle class="body" cx="125" cy="330" r="7"></circle>
+          </g>
+          <circle class="core" cx="200" cy="200" r="16"></circle>
+        </svg>
+      </section>
+
+      <section class="catalogue" id="shelves" aria-label="The book list">
+        <div class="toolbar">
+          <div class="field search">
+            <label class="visually-hidden" for="search">Search the list</label>
+            <input id="search" type="search" placeholder="Search by title or author" autocomplete="off" />
+          </div>
+          <fieldset class="sort">
+            <legend>Sort by</legend>
+            <div class="seg">
+              <label><input type="radio" name="sort" value="title" checked /><span>Title</span></label>
+              <label><input type="radio" name="sort" value="author" /><span>Author</span></label>
+            </div>
+          </fieldset>
+          <p class="count" id="count" aria-live="polite"></p>
+        </div>
+        <div class="drawer" id="drawer">
+          <p class="state" id="status">Opening the drawer…</p>
+          <noscript><p class="state">The list needs JavaScript to open.</p></noscript>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">Anyone can look. Adding or changing a book needs the family edit code.</div>
+    </footer>
+
+    <dialog id="book-dialog" aria-labelledby="dialog-title">
+      <form method="dialog" id="book-form" novalidate>
+        <h2 id="dialog-title">Add a book</h2>
+        <div class="field">
+          <label for="f-title">Title</label>
+          <input id="f-title" name="title" required maxlength="300" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="f-author">Author</label>
+          <input id="f-author" name="author" maxlength="200" autocomplete="off" />
+          <p class="hint">Last name first, like Hawking, Stephen. That keeps the author sort tidy.</p>
+        </div>
+        <div class="field" id="code-field">
+          <label for="f-code">Family edit code</label>
+          <input id="f-code" name="code" type="password" autocomplete="off" />
+        </div>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button class="btn btn-primary" type="submit" id="save">Save</button>
+          <button class="btn btn-quiet" type="button" id="cancel">Cancel</button>
+          <button class="btn btn-danger spacer" type="button" id="delete" hidden>Delete</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script>
+      type Book = { id: number; title: string; author: string };
+      const CODE_KEY = 'micks-library-edit-code';
+      const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+
+      const drawer = $('drawer');
+      const statusEl = $('status');
+      const countEl = $('count');
+      const search = $<HTMLInputElement>('search');
+      const dialog = $<HTMLDialogElement>('book-dialog');
+      const form = $<HTMLFormElement>('book-form');
+      const titleIn = $<HTMLInputElement>('f-title');
+      const authorIn = $<HTMLInputElement>('f-author');
+      const codeIn = $<HTMLInputElement>('f-code');
+      const codeField = $('code-field');
+      const errorEl = $('form-error');
+      const saveBtn = $<HTMLButtonElement>('save');
+      const deleteBtn = $<HTMLButtonElement>('delete');
+
+      let books: Book[] = [];
+      let editing: Book | null = null;
+      let newId: number | null = null;
+
+      const sortKey = () => (document.querySelector<HTMLInputElement>('input[name=sort]:checked')!.value as 'title' | 'author');
+      const norm = (s: string) => s.trim().toLowerCase();
+      const storedCode = () => localStorage.getItem(CODE_KEY) || '';
+
+      function render() {
+        const key = sortKey();
+        const q = norm(search.value);
+        const list = books
+          .filter((b) => !q || norm(b.title).includes(q) || norm(b.author).includes(q))
+          .sort((a, b) => {
+            const primary = a[key].localeCompare(b[key], 'en', { sensitivity: 'base' });
+            return primary || a.title.localeCompare(b.title, 'en', { sensitivity: 'base' });
+          });
+
+        countEl.textContent = q ? `${list.length} of ${books.length} books` : `${books.length} books`;
+        drawer.replaceChildren();
+
+        if (!list.length) {
+          const p = document.createElement('p');
+          p.className = 'state';
+          p.textContent = books.length ? 'Nothing matches that search.' : 'The shelves are empty.';
+          drawer.append(p);
+          return;
+        }
+
+        let group: HTMLUListElement | null = null;
+        let current = '';
+        for (const b of list) {
+          const raw = (b[key] || '#').trim().charAt(0).toUpperCase();
+          const letter = /[A-Z]/.test(raw) ? raw : '#';
+          if (letter !== current) {
+            current = letter;
+            const section = document.createElement('section');
+            section.className = 'letter-group';
+            const h = document.createElement('h2');
+            h.textContent = letter;
+            group = document.createElement('ul');
+            group.className = 'books';
+            section.append(h, group);
+            drawer.append(section);
+          }
+          const li = document.createElement('li');
+          li.className = 'book' + (b.id === newId ? ' is-new' : '');
+          li.dataset.id = String(b.id);
+          const text = document.createElement('div');
+          text.className = 'book-text';
+          const t = document.createElement('div');
+          t.className = 'book-title';
+          t.textContent = b.title;
+          const a = document.createElement('div');
+          a.className = 'book-author';
+          a.textContent = b.author || 'Author unknown';
+          text.append(t, a);
+          const edit = document.createElement('button');
+          edit.type = 'button';
+          edit.className = 'btn btn-quiet btn-small';
+          edit.textContent = 'Edit';
+          edit.setAttribute('aria-label', `Edit ${b.title}`);
+          edit.addEventListener('click', () => openDialog(b));
+          li.append(text, edit);
+          group!.append(li);
+        }
+        if (newId !== null) {
+          drawer.querySelector(`[data-id="${newId}"]`)?.scrollIntoView({ block: 'center' });
+          newId = null;
+        }
+      }
+
+      async function load() {
+        try {
+          const res = await fetch('/api/books');
+          if (!res.ok) throw new Error(String(res.status));
+          books = await res.json();
+          render();
+        } catch {
+          drawer.replaceChildren(statusEl);
+          statusEl.textContent = 'The list would not open. Try refreshing the page.';
+        }
+      }
+
+      function openDialog(book: Book | null) {
+        editing = book;
+        $('dialog-title').textContent = book ? 'Edit book' : 'Add a book';
+        titleIn.value = book?.title ?? '';
+        authorIn.value = book?.author ?? '';
+        codeIn.value = '';
+        codeField.hidden = !!storedCode();
+        deleteBtn.hidden = !book;
+        errorEl.textContent = '';
+        dialog.showModal();
+        titleIn.focus();
+      }
+
+      function closeDialog() {
+        dialog.close();
+      }
+
+      async function send(method: string, url: string, body?: unknown) {
+        const code = storedCode() || codeIn.value.trim();
+        if (!code) throw new Error('Enter the family edit code.');
+        const res = await fetch(url, {
+          method,
+          headers: { 'content-type': 'application/json', 'x-edit-code': code },
+          body: body ? JSON.stringify(body) : undefined,
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 401) {
+          localStorage.removeItem(CODE_KEY);
+          codeField.hidden = false;
+          codeIn.value = '';
+          codeIn.focus();
+          throw new Error(data.error || 'That edit code is not right.');
+        }
+        if (!res.ok) throw new Error(data.error || 'Something went wrong. Try again.');
+        localStorage.setItem(CODE_KEY, code);
+        return data;
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errorEl.textContent = '';
+        const title = titleIn.value.trim();
+        const author = authorIn.value.trim();
+        if (!title) {
+          errorEl.textContent = 'A title is needed.';
+          titleIn.focus();
+          return;
+        }
+        const dupe = books.find((b) => b.id !== editing?.id && norm(b.title) === norm(title));
+        if (dupe) {
+          errorEl.textContent = `Already on the shelf: ${dupe.title} by ${dupe.author || 'an unknown author'}.`;
+          return;
+        }
+        saveBtn.disabled = true;
+        try {
+          const saved: Book = editing
+            ? await send('PUT', `/api/books/${editing.id}`, { title, author })
+            : await send('POST', '/api/books', { title, author });
+          books = editing ? books.map((b) => (b.id === saved.id ? saved : b)) : [...books, saved];
+          newId = saved.id;
+          if (search.value) search.value = '';
+          render();
+          closeDialog();
+        } catch (err) {
+          errorEl.textContent = (err as Error).message;
+        } finally {
+          saveBtn.disabled = false;
+        }
+      });
+
+      deleteBtn.addEventListener('click', async () => {
+        if (!editing || !confirm(`Remove "${editing.title}" from the list?`)) return;
+        deleteBtn.disabled = true;
+        try {
+          await send('DELETE', `/api/books/${editing.id}`);
+          books = books.filter((b) => b.id !== editing!.id);
+          render();
+          closeDialog();
+        } catch (err) {
+          errorEl.textContent = (err as Error).message;
+        } finally {
+          deleteBtn.disabled = false;
+        }
+      });
+
+      $('add-open').addEventListener('click', () => openDialog(null));
+      $('cancel').addEventListener('click', closeDialog);
+      search.addEventListener('input', render);
+      document.querySelectorAll('input[name=sort]').forEach((r) => r.addEventListener('change', render));
+
+      load();
+    </script>
+  </body>
 </html>
