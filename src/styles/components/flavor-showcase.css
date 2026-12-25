@@ -1,6 +1,0 @@
-/* Flavor / variety showcase. Variants: .showcase--alternate, .showcase--surface, .showcase--alternate showcase--chips */
-.showcase__row{display:grid;gap:var(--space-3);align-items:center;max-width:var(--content-width);margin-inline:auto;padding:var(--section-padding) var(--space-2)}
-@media(min-width:48rem){.showcase__row{grid-template-columns:1fr 1fr;gap:var(--space-5)}.showcase--alternate .showcase__row:nth-child(even) .showcase__media{order:2}}
-.showcase__flavors{list-style:none;display:flex;gap:.5rem;flex-wrap:wrap;padding:0;margin:0 0 var(--space-2)}.showcase__flavors li{padding:.2em .8em;border:var(--border);font-size:var(--text-sm)}
-.showcase--chips .showcase__flavors li{background:var(--color-accent);color:var(--color-on-accent);padding:.4em 1.2em;border-radius:999px;font-size:var(--text-md)}
-.showcase--surface .showcase__row:nth-child(odd){background:var(--color-surface);max-width:none}

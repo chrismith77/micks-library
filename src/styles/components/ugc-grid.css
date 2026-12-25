@@ -1,7 +1,0 @@
-/* Social / photo grid. Variants: .ugc--row, .ugc--row ugc--tight, .ugc--masonry */
-.ugc{max-width:var(--content-width);margin-inline:auto;padding:var(--section-padding) var(--space-2);text-align:center}
-.ugc__list{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-1);grid-template-columns:repeat(2,1fr)}
-@media(min-width:48rem){.ugc--row .ugc__list{grid-template-columns:repeat(5,1fr)}}
-.ugc__item a{display:block;color:inherit;text-decoration:none}.ugc__handle{display:block;font-size:var(--text-sm);margin-top:.25rem}
-.ugc--tight .ugc__list{gap:0}.ugc--tight .ugc__item:nth-child(n+5){display:none}.ugc--tight .ugc__list{grid-template-columns:repeat(4,1fr)}
-.ugc--masonry .ugc__list{display:block;columns:3;column-gap:var(--space-1)}.ugc--masonry .ugc__item{break-inside:avoid;margin-bottom:var(--space-1)}.ugc--masonry .ugc__item:nth-child(odd) .placeholder{--ratio:3/4}

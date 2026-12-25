@@ -1,7 +1,0 @@
-/* Category tiles. Variants: .tiles--grid, .tiles--row, .tiles--grid tiles--overlay */
-.tiles{max-width:var(--content-width);margin-inline:auto;padding:var(--section-padding) var(--space-2)}
-.tiles__list{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-2);grid-template-columns:repeat(2,1fr)}
-@media(min-width:48rem){.tiles--grid .tiles__list{grid-template-columns:repeat(3,1fr)}.tiles--row .tiles__list{grid-template-columns:repeat(6,1fr)}}
-.tile{display:grid;gap:.5rem;text-align:center;color:inherit;text-decoration:none}.tile__label{font-weight:600}
-.tiles--row .placeholder{border-radius:50%}
-.tiles--overlay .tile{position:relative}.tiles--overlay .tile__label{position:absolute;inset:auto 0 0;padding:var(--space-1);background:var(--color-overlay);color:var(--color-on-accent)}

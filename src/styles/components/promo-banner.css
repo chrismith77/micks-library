@@ -1,7 +1,0 @@
-/* Promo banner (large). Variants: .promo--overlay, .promo--split, .promo--split promo--badge, .promo--overlay promo--half */
-.promo{display:grid;position:relative}
-.promo__badge{display:none;margin:0 0 var(--space-2);padding:.2em .8em;background:var(--color-accent);color:var(--color-on-accent);width:fit-content;font-size:var(--text-sm)}
-.promo--badge .promo__badge{display:block}.promo__title{font-size:var(--text-xl)}.promo__body{padding:var(--space-4) var(--space-2)}
-.promo--overlay>*{grid-area:1/1}.promo--overlay .promo__media .placeholder{height:100%;min-height:22rem;aspect-ratio:auto}.promo--overlay .promo__body{position:relative;align-self:end;background:var(--color-overlay);color:var(--color-on-accent)}
-.promo--overlay .promo__badge{background:var(--color-bg);color:var(--color-text)}
-@media(min-width:48rem){.promo--split{grid-template-columns:1fr 1fr;align-items:center;background:var(--color-surface)}.promo--split .promo__body{padding:var(--space-5) var(--space-4)}.promo--half{max-width:50%}}

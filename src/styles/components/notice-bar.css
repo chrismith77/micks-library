@@ -1,7 +1,0 @@
-/* Notice bar. Variants: .notice-bar--cookie, .notice-bar--promo, .notice-bar--promo notice-bar--centered */
-.notice-bar{display:flex;gap:var(--space-2);align-items:center;justify-content:space-between;padding:var(--space-1) var(--space-2);background:var(--color-surface);font-size:var(--text-sm)}
-.notice-bar__text{margin:0}
-.notice-bar--promo{background:var(--color-accent);color:var(--color-on-accent)}
-.notice-bar--promo a{color:inherit}
-.notice-bar--promo .notice-bar__action{display:none}
-.notice-bar--centered{justify-content:center;text-align:center}

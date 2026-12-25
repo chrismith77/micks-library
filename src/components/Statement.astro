@@ -1,9 +1,0 @@
----
-// Statement heading + intro: same markup for every variant. Add one of: statement--centered | statement--split | statement--centered statement--accent to the root .statement element.
-interface Props { variant?: string }
-const { variant = "" } = Astro.props;
----
-<section class={`statement ${variant}`}>
-  <h2 class="statement__title">Live like the sun is always out</h2>
-  <p class="statement__text">A short paragraph that sets up the brand promise.</p>
-</section>

@@ -1,6 +1,0 @@
-/* Product feature. Variants: .pfeature--left, .pfeature--right, .pfeature--stacked */
-.pfeature{display:grid;gap:var(--space-3);align-items:center;max-width:var(--content-width);margin-inline:auto;padding:var(--section-padding) var(--space-2)}
-.pfeature__title{font-size:var(--text-xl)}.pfeature__sizes{display:flex;flex-wrap:wrap;gap:var(--space-1);border:0;padding:0;margin:0 0 var(--space-2)}.pfeature__sizes legend{padding:0;margin-bottom:var(--space-1);font-size:var(--text-sm);color:var(--color-text-muted)}
-.pfeature__sizes label{padding:.5rem 1rem;border:var(--border);cursor:pointer}.pfeature__sizes label:has(input:checked){border-color:var(--color-accent);outline:2px solid var(--color-accent)}.pfeature__sizes input{accent-color:var(--color-accent)}
-@media(min-width:48rem){.pfeature--left,.pfeature--right{grid-template-columns:1fr 1fr;gap:var(--space-5)}.pfeature--right .pfeature__media{order:2}}
-.pfeature--stacked{text-align:center;justify-items:center}.pfeature--stacked .pfeature__media{width:min(100%,24rem)}.pfeature--stacked .pfeature__sizes{justify-content:center}

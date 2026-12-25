@@ -1,9 +1,0 @@
----
-// Video / media block: same markup for every variant. Add one of: video-block--inline | video-block--full | video-block--split to the root .video-block element.
-interface Props { variant?: string }
-const { variant = "" } = Astro.props;
----
-<section class={`video-block ${variant}`}>
-  <div class="video-block__frame"><div class="placeholder" style="--ratio:16/9">Video poster</div><button class="video-block__play" type="button" aria-label="Play video"><span aria-hidden="true">&#9654;</span></button></div>
-  <div class="video-block__body"><h2 class="video-block__title">Watch the story</h2><p>One sentence of context for the video.</p></div>
-</section>

@@ -1,9 +1,0 @@
----
-// Flavor / variety showcase: same markup for every variant. Add one of: showcase--alternate | showcase--surface | showcase--alternate showcase--chips to the root .showcase element.
-interface Props { variant?: string }
-const { variant = "" } = Astro.props;
----
-<section class={`showcase ${variant}`}>
-  <article class="showcase__row"><div class="showcase__media"><div class="placeholder" style="--ratio:4/3">Pack</div></div><div class="showcase__body"><h2 class="showcase__title">Vodka seltzer</h2><p>Short blurb about the line.</p><ul class="showcase__flavors"><li>Lemon</li><li>Peach</li><li>Berry</li></ul><a class="button" href="#">Find near you</a></div></article>
-  <article class="showcase__row"><div class="showcase__media"><div class="placeholder" style="--ratio:4/3">Pack</div></div><div class="showcase__body"><h2 class="showcase__title">Vodka iced tea</h2><p>Short blurb about the line.</p><ul class="showcase__flavors"><li>Lemon</li><li>Peach</li><li>Berry</li></ul><a class="button" href="#">Find near you</a></div></article>
-</section>

@@ -1,8 +1,0 @@
----
-// Tagline strip: same markup for every variant. Add one of: tagline-strip--static | tagline-strip--accent | tagline-strip--icons to the root .tagline-strip element.
-interface Props { variant?: string }
-const { variant = "" } = Astro.props;
----
-<div class={`tagline-strip ${variant}`} role="region" aria-label="Brand tagline">
-  <p class="tagline-strip__text"><span class="tagline-strip__icon" aria-hidden="true">&#9733;</span> Celebrate with the #1 Italian prosecco <span class="tagline-strip__icon" aria-hidden="true">&#9733;</span></p>
-</div>

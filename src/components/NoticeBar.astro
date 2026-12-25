@@ -1,9 +1,0 @@
----
-// Notice bar: same markup for every variant. Add one of: notice-bar--cookie | notice-bar--promo | notice-bar--promo notice-bar--centered to the root .notice-bar element.
-interface Props { variant?: string }
-const { variant = "" } = Astro.props;
----
-<div class={`notice-bar notice-bar--cookie ${variant}`} role="region" aria-label="Notice">
-  <p class="notice-bar__text">We use cookies to personalize content and ads. <a href="#">Cookie policy</a></p>
-  <button class="button notice-bar__action">Accept</button>
-</div>

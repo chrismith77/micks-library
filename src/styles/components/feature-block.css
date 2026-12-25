@@ -1,5 +1,0 @@
-/* Feature block (text + image). Variants: .feature-block--left, .feature-block--right, .feature-block--overlap */
-.feature-block{display:grid;gap:var(--space-3);align-items:center;max-width:var(--content-width);margin-inline:auto;padding:var(--section-padding) var(--space-2)}
-.feature-block__eyebrow{font-size:var(--text-sm);text-transform:uppercase;letter-spacing:.1em;color:var(--color-text-muted);margin:0 0 var(--space-1)}
-@media(min-width:48rem){.feature-block{grid-template-columns:1fr 1fr;gap:var(--space-5)}.feature-block--right .feature-block__media{order:2}
-.feature-block--overlap{grid-template-columns:repeat(12,1fr);gap:0}.feature-block--overlap .feature-block__media{grid-column:1/8;grid-row:1}.feature-block--overlap .feature-block__body{grid-column:6/13;grid-row:1;background:var(--color-bg);padding:var(--space-4);border:var(--border);z-index:1}}

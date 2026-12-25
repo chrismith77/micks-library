@@ -1,5 +1,0 @@
-/* Location / ship-to selector. Variants: .ship-to--inline, .ship-to--panel */
-.ship-to{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1);padding:var(--space-1) var(--space-2);font-size:var(--text-sm)}
-.ship-to__select{min-height:2.75rem;padding:0 var(--space-1);border:var(--border);font:inherit;background:var(--color-bg);color:inherit}
-.ship-to__note{margin:0;color:var(--color-text-muted)}
-.ship-to--panel{display:grid;max-width:22rem;padding:var(--space-3);border:var(--border);background:var(--color-surface)}

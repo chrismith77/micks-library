@@ -1,7 +1,0 @@
-/* Skip links and back to top. Variants: .skip-links--bar, .skip-links--floating */
-.skip-links__link{position:absolute;left:var(--space-1);top:-4rem;padding:.75rem 1rem;background:var(--color-accent);color:var(--color-on-accent);z-index:100}
-.skip-links__link:focus{top:var(--space-1)}
-.skip-links__top{display:inline-block;padding:.75rem var(--space-2);color:inherit}
-.skip-links--bar{text-align:center;background:var(--color-surface);border-block:var(--border)}
-.skip-links--bar .skip-links__link{position:static;display:inline-block;color:var(--color-text);background:transparent;text-decoration:underline}
-.skip-links--floating .skip-links__top{position:fixed;right:var(--space-2);bottom:var(--space-2);background:var(--color-accent);color:var(--color-on-accent);border-radius:var(--button-radius);z-index:40}

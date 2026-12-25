@@ -1,4 +1,0 @@
-/* Tagline strip. Variants: .tagline-strip--static, .tagline-strip--accent, .tagline-strip--icons */
-.tagline-strip{display:flex;justify-content:center;gap:var(--space-4);padding:var(--space-2);border-block:var(--border);font-size:var(--text-lg);text-align:center}
-.tagline-strip__text{margin:0}.tagline-strip__icon{display:none}
-.tagline-strip--accent{background:var(--color-accent);color:var(--color-on-accent);border:0}.tagline-strip--accent .tagline-strip__icon,.tagline-strip--icons .tagline-strip__icon{display:inline}

@@ -1,5 +1,0 @@
-/* Product grid. Variants: .products--3, .products--4, .products--5 */
-.products{max-width:var(--content-width);margin-inline:auto;padding:var(--section-padding) var(--space-2)}
-.products__list{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-3);grid-template-columns:repeat(2,1fr)}
-@media(min-width:48rem){.products--3 .products__list{grid-template-columns:repeat(3,1fr)}.products--4 .products__list{grid-template-columns:repeat(4,1fr)}.products--5 .products__list{grid-template-columns:repeat(5,1fr)}}
-.product{display:grid;gap:.25rem;text-align:center;color:inherit;text-decoration:none}.product__name{font-weight:600}.product__meta{font-size:var(--text-sm);color:var(--color-text-muted)}

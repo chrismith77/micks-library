@@ -1,8 +1,0 @@
-/* Awards and stats strip. Variants: .stats--numbers, .stats--logos, .stats--numbers stats--accent */
-.stats{padding:var(--section-padding) var(--space-2)}
-.stats__list{list-style:none;margin:0 auto;padding:0;max-width:var(--content-width);display:grid;gap:var(--space-3);grid-template-columns:repeat(2,1fr);text-align:center}
-@media(min-width:48rem){.stats__list{grid-template-columns:repeat(4,1fr)}}
-.stats__value{display:block;font-family:var(--font-heading);font-size:var(--text-2xl);font-weight:var(--heading-weight);line-height:1}.stats__label{display:block;margin-top:.5rem;color:var(--color-text-muted)}
-.stats--logos .stats__value,.stats--logos .stats__label{display:none}.stats--logos .stats__item:not(.stats__item--logo){display:grid}.stats--logos .stats__item:not(.stats__item--logo)::before{content:"Logo";display:grid;place-items:center;aspect-ratio:3/1;background:var(--color-surface-strong);color:var(--color-text-muted);font-size:var(--text-sm)}
-.stats--numbers .stats__item--logo{display:none}
-.stats--accent{background:var(--color-accent);color:var(--color-on-accent)}.stats--accent .stats__label{color:inherit}

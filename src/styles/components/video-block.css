@@ -1,6 +1,0 @@
-/* Video / media block. Variants: .video-block--inline, .video-block--full, .video-block--split */
-.video-block{max-width:var(--content-width);margin-inline:auto;padding:var(--section-padding) var(--space-2);display:grid;gap:var(--space-3)}
-.video-block__frame{position:relative}
-.video-block__play{position:absolute;inset:50% auto auto 50%;translate:-50% -50%;width:4.5rem;height:4.5rem;border-radius:50%;border:0;background:var(--color-accent);color:var(--color-on-accent);font-size:var(--text-lg);cursor:pointer}
-.video-block--full{max-width:none;padding-inline:0}.video-block--full .video-block__body{padding-inline:var(--space-2);max-width:var(--content-width);margin-inline:auto;width:100%}
-@media(min-width:48rem){.video-block--split{grid-template-columns:1.4fr 1fr;align-items:center;gap:var(--space-4)}}

@@ -1,9 +1,0 @@
-/* Newsletter sign-up. Variants: .newsletter--band, .newsletter--centered, .newsletter--image */
-.newsletter{display:grid;gap:var(--space-2);align-items:center;padding:var(--section-padding) var(--space-2);max-width:var(--content-width);margin-inline:auto}
-.newsletter__title{margin:0 0 .25rem;font-size:var(--text-xl)}.newsletter__body p{margin:0}.newsletter__media{display:none}
-.newsletter__form{display:flex;flex-wrap:wrap;gap:var(--space-1)}.newsletter__form input{flex:1 1 14rem;min-height:2.75rem;padding:0 var(--space-2);border:var(--border);font:inherit}
-.newsletter__label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(min-width:48rem){.newsletter--band{grid-template-columns:1fr 1.2fr}}
-.newsletter--band{max-width:none;background:var(--color-surface)}.newsletter--band>*{max-width:34rem}
-.newsletter--centered{text-align:center;justify-items:center}.newsletter--centered .newsletter__form{width:min(100%,32rem)}
-@media(min-width:48rem){.newsletter--image{grid-template-columns:1fr 1fr;gap:var(--space-4)}.newsletter--image .newsletter__media{display:block;grid-column:2;grid-row:1/3}}

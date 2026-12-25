@@ -1,6 +1,0 @@
-/* Brand story. Variants: .story--column, .story--timeline, .story--grid */
-.story{max-width:var(--content-width);margin-inline:auto;padding:var(--section-padding) var(--space-2)}
-.story__items{list-style:none;margin:var(--space-3) 0 0;padding:0}.story__item-title{font-size:var(--text-lg)}
-.story--column{max-width:42rem}.story--column .story__item{margin-bottom:var(--space-3)}
-.story--timeline .story__items{border-left:2px solid var(--color-accent);padding-left:var(--space-3)}.story--timeline .story__item{position:relative;margin-bottom:var(--space-3)}.story--timeline .story__item::before{content:"";position:absolute;left:calc(-1*var(--space-3) - 7px);top:.4rem;width:12px;height:12px;border-radius:50%;background:var(--color-accent)}
-.story--grid .story__items{display:grid;gap:var(--space-3);grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}.story--grid .story__item{padding:var(--space-3);background:var(--color-surface)}

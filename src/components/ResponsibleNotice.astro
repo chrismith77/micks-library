@@ -1,6 +1,0 @@
----
-// Responsible-drinking notice: same markup for every variant. Add one of: rd-notice--line | rd-notice--band to the root .rd-notice element.
-interface Props { variant?: string }
-const { variant = "" } = Astro.props;
----
-<div class={`rd-notice ${variant}`}><p class="rd-notice__text">Please enjoy responsibly. Must be of legal drinking age.</p></div>

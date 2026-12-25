@@ -1,9 +1,0 @@
----
-// Promo banner (large): same markup for every variant. Add one of: promo--overlay | promo--split | promo--split promo--badge | promo--overlay promo--half to the root .promo element.
-interface Props { variant?: string }
-const { variant = "" } = Astro.props;
----
-<section class={`promo ${variant}`}>
-  <div class="promo__media"><div class="placeholder" style="--ratio:21/9">Promo image</div></div>
-  <div class="promo__body"><h2 class="promo__title">Promo headline</h2><p class="promo__badge">New size, same taste</p><p class="promo__text">Seasonal, partner or new-size announcement.</p><a class="button" href="#">Learn more</a></div>
-</section>
