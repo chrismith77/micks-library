@@ -3,27 +3,31 @@
 A one-page list of every book Dad owns, so nobody buys him a duplicate. Sort by title or author, search, and add, edit or remove books.
 
 - **Site:** Astro, built to static files (`src/pages/index.astro`, `src/styles/`).
-- **API:** Cloudflare Pages Functions in `functions/api/books`.
-- **Database:** Cloudflare D1 (SQLite). Unlike Supabase's free tier, D1 never pauses for inactivity, so a list that is rarely updated stays online.
-- **Seed:** `migrations/0002_seed.sql` holds the 110 books from the original spreadsheet.
+- **API:** Vercel serverless functions in `api/books`.
+- **Database:** Neon Postgres. Neon's free plan does not pause or delete projects for inactivity. The database sleeps after a few minutes of no use and wakes on the next visit.
+- **Seed:** `db/seed.sql` holds the 110 books from the original spreadsheet.
 - **Editing:** anyone with the link can read the list. Writes need the shared `EDIT_CODE` secret, entered once per browser.
 
 ## Deploy (free, one time)
 
-1. In the Cloudflare dashboard, create a free account, then run `npx wrangler login` locally.
-2. Create the database: `npx wrangler d1 create micks-library`. Paste the printed `database_id` into `wrangler.toml`.
-3. Load the schema and books: `npm run db:remote`.
-4. In Cloudflare, go to Workers & Pages, create a Pages project connected to this repo with build command `npm run build` and output directory `dist`.
-5. In that project's settings, bind the D1 database to the variable name `DB` (Production), and add a secret named `EDIT_CODE` with the family code.
-6. Redeploy once so the binding and secret apply.
+1. In Vercel, choose Add New Project and import this repo. The Astro preset is detected, so keep the defaults and deploy.
+2. In the project, open Storage, add a Neon Postgres database, and connect it to the project. This adds `DATABASE_URL` to the project's environment variables.
+3. In Settings, Environment Variables, add `EDIT_CODE` with the family code. Redeploy so it applies.
+4. Create the table and load the books once, from your computer. Copy `DATABASE_URL` from the Vercel environment variables, then run:
 
-## Run locally
+   ```sh
+   npm install
+   DATABASE_URL="postgres://..." npm run db:setup
+   ```
+
+   Or paste `db/schema.sql`, then `db/seed.sql`, into the Neon SQL editor. Running it twice never duplicates the books.
+
+## Run and test locally
 
 ```sh
 npm install
-echo 'EDIT_CODE=letmein' > .dev.vars   # already git-ignored
-npm run db:local
-npm run cf:dev                          # http://localhost:8788
+npm test                      # API tests against an in-memory Postgres
+npm run build && node test/server.js   # the real site and API at http://localhost:8788, edit code "letmein"
 ```
 
-`npm run dev` serves the page only; the API needs `npm run cf:dev`.
+`npm run dev` serves the page design only. For the API against a real Neon database, use `vercel dev`.
