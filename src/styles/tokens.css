@@ -9,7 +9,7 @@
   --container: 1100px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
   --color-paper: oklch(16% 0.03 265); --color-paper-2: oklch(20% 0.035 265); --color-paper-3: oklch(25% 0.04 265);
-  --color-ink: oklch(94% 0.02 85); --color-ink-2: oklch(84% 0.025 85); --color-muted: oklch(70% 0.03 260);
+  --color-ink: oklch(94% 0.02 85); --color-ink-2: oklch(84% 0.025 85); --color-muted: oklch(74% 0.03 260);
   --color-rule: oklch(34% 0.04 265); --color-nebula: oklch(34% 0.09 235); --color-spine-a: oklch(66% 0.11 25); --color-spine-b: oklch(62% 0.08 175);
   --color-accent: oklch(78% 0.12 80); --color-accent-ink: oklch(20% 0.04 80); --color-focus: oklch(88% 0.12 85);
   --font-display: "Cormorant Garamond", ui-serif, serif; --font-body: "Public Sans", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);

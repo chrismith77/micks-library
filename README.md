@@ -1,4 +1,4 @@
-# Mick's Library
+# Tiffle's Library
 
 A one-page list of every book Dad owns, so nobody buys him a duplicate. Sort by title or author, search, and add, edit or remove books.
 
